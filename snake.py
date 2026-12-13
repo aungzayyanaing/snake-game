@@ -48,7 +48,7 @@ SNAKE_HEAD, SNAKE_BODY = theme_colors(datetime.date.today().weekday())
 
 def load_highscore() -> int:
     try:
-        return int(Path(__file__).with_name("highscore.txt").read_text().strip())
+        return max(0, int(Path(__file__).with_name("highscore.txt").read_text().strip()))
     except (OSError, ValueError):
         return 0
 
