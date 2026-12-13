@@ -24,7 +24,7 @@ This is a single-window game with no start menu, levels, sound, or multiplayer �
 
 ## Requirements
 
-Python 3 with `tkinter` (part of Python's standard library). No other packages are needed.
+Python 3.9 or newer with `tkinter` (part of Python's standard library). No other packages are needed.
 
 On some Linux distributions `tkinter` is not installed with Python by default. If running the game gives `ModuleNotFoundError: No module named 'tkinter'`, install it with your distribution's package manager — for example, `sudo apt install python3-tk` on Debian or Ubuntu — then run `python3 snake.py` again.
 
