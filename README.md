@@ -36,3 +36,7 @@ On some Linux distributions `tkinter` is not installed with Python by default. I
 - `snake.py` — the whole game, one file
 - `highscore.txt` — created when you set a new best score (not committed)
 - `.gitignore` — keeps `highscore.txt` and Python bytecode out of the repo
+- `LICENSE` — the project's MIT License
+- `DAILY_LOG.md` — dated daily check-in notes for the project
+
+
