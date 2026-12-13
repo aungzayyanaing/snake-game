@@ -5,6 +5,8 @@ A classic Snake game built with Python's built-in `tkinter`, so there is nothing
 ## Play
 
 ```bash
+git clone https://github.com/aungzayyanaing/snake-game.git
+cd snake-game
 python3 snake.py
 ```
 
