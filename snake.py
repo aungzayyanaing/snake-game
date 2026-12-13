@@ -114,7 +114,7 @@ class SnakeGame:
         # second being dropped. Never reverse into yourself, and
         # ignore repeats of the last queued turn (key auto-repeat).
         last = self.pending[-1] if self.pending else self.direction
-        if ((dx, dy) != last and (dx, dy) != (-last[0], -last[1])
+        if (not self.paused and (dx, dy) != last and (dx, dy) != (-last[0], -last[1])
                 and len(self.pending) < 2):
             self.pending.append((dx, dy))
 
