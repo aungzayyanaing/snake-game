@@ -153,6 +153,7 @@ class SnakeGame:
         if not self.alive:
             self.reset()
             self.draw()
+            self.root.after(self.delay, self.tick)
 
     def step(self):
         if not self.alive or self.paused:
@@ -227,15 +228,7 @@ class SnakeGame:
             self.draw()
         if self.alive or self.paused:
             self.root.after(self.delay, self.tick)
-        else:
-            # Keep the game-over screen painted; R restarts via reset+tick.
-            self.root.after(500, self._wait_restart)
 
-    def _wait_restart(self):
-        if not self.alive:
-            self.root.after(500, self._wait_restart)
-        else:
-            self.tick()
 
 
 if __name__ == "__main__":
