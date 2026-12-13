@@ -53,11 +53,15 @@ def load_highscore() -> int:
         return 0
 
 
-def save_highscore(score: int) -> None:
+def save_highscore(score: int) -> int:
+    # Another running copy may have saved a higher best since this one
+    # loaded it; re-read the file so a lower score never overwrites it.
+    score = max(score, load_highscore())
     try:
         Path(__file__).with_name("highscore.txt").write_text(str(score))
     except OSError:
         pass
+    return score
 
 
 class SnakeGame:
@@ -169,21 +173,21 @@ class SnakeGame:
             self.alive = False
             if self.score > self.highscore:
                 self.highscore = self.score
-                save_highscore(self.highscore)
+                self.highscore = save_highscore(self.highscore)
             return
         self.snake.insert(0, head)
         if head == self.apple:
             self.score += 1
             if self.score > self.highscore:
                 self.highscore = self.score
-                save_highscore(self.highscore)
+                self.highscore = save_highscore(self.highscore)
             self.delay = max(MIN_DELAY, self.delay - 3)
             self.apple = self.spawn_apple()
             if self.apple is None:
                 self.alive = False
                 if self.score > self.highscore:
                     self.highscore = self.score
-                    save_highscore(self.highscore)
+                    self.highscore = save_highscore(self.highscore)
         else:
             self.snake.pop()
 
