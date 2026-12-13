@@ -93,7 +93,8 @@ class SnakeGame:
             root.bind(f"<KeyRelease-{key}>", self._release_action)
             root.bind(f"<KeyRelease-{key.upper()}>", self._release_action)
         root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
-        self.tick()
+                self.draw()
+                self.root.after(self.delay, self.tick)
 
     def reset(self):
         cx, cy = COLS // 2, ROWS // 2
