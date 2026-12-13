@@ -74,6 +74,7 @@ class SnakeGame:
         self.score_label.pack(fill="x")
         self.highscore = load_highscore()
         self.reset()
+        self._action_keys_down = set()  # P/R keys currently held down
         root.bind("<Up>", lambda e: self.turn(0, -1))
         root.bind("<Down>", lambda e: self.turn(0, 1))
         root.bind("<Left>", lambda e: self.turn(-1, 0))
@@ -86,10 +87,11 @@ class SnakeGame:
         root.bind("S", lambda e: self.turn(0, 1))
         root.bind("A", lambda e: self.turn(-1, 0))
         root.bind("D", lambda e: self.turn(1, 0))
-        root.bind("p", lambda e: self.toggle_pause())
-        root.bind("P", lambda e: self.toggle_pause())
-        root.bind("r", lambda e: self.restart())
-        root.bind("R", lambda e: self.restart())
+        for key, action in (("p", self.toggle_pause), ("r", self.restart)):
+            root.bind(key, lambda e, a=action: self._press_action(e, a))
+            root.bind(key.upper(), lambda e, a=action: self._press_action(e, a))
+            root.bind(f"<KeyRelease-{key}>", self._release_action)
+            root.bind(f"<KeyRelease-{key.upper()}>", self._release_action)
         root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
         self.tick()
 
@@ -119,6 +121,18 @@ class SnakeGame:
                 and len(self.pending) < 2):
             self.pending.append((dx, dy))
 
+    def _press_action(self, event, action):
+        # Holding P/R fires auto-repeat KeyPress events; act only on
+        # the first press until release, so holding P cannot flip
+        # pause on and off (direction keys already ignore repeats).
+        key = event.keysym.lower()
+        if key not in self._action_keys_down:
+            self._action_keys_down.add(key)
+            action()
+
+    def _release_action(self, event):
+        self._action_keys_down.discard(event.keysym.lower())
+
     def toggle_pause(self):
         if self.alive:
             self.paused = not self.paused
@@ -127,6 +141,9 @@ class SnakeGame:
         # Keys go to the focused window, so pause rather than let the
         # snake run into a wall while the player cannot steer it.
         # Press P to resume once the window has focus again.
+        # A key released while unfocused sends no KeyRelease here,
+        # so forget held P/R keys or the next press would be ignored.
+        self._action_keys_down.clear()
         if self.alive and not self.paused:
             self.paused = True
             self.draw()
