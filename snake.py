@@ -96,7 +96,7 @@ class SnakeGame:
         cx, cy = COLS // 2, ROWS // 2
         self.snake = [(cx, cy), (cx - 1, cy), (cx - 2, cy)]
         self.direction = (1, 0)
-        self.pending = (1, 0)
+        self.pending = []  # queued turns, applied one per step
         self.score = 0
         self.delay = START_DELAY
         self.alive = True
@@ -109,9 +109,14 @@ class SnakeGame:
         return random.choice(free) if free else None
 
     def turn(self, dx, dy):
-        # Never reverse straight into yourself.
-        if (dx, dy) != (-self.direction[0], -self.direction[1]):
-            self.pending = (dx, dy)
+        # Queue turns (up to two) so two quick 90-degree turns within
+        # one step are both honored, one per step, instead of the
+        # second being dropped. Never reverse into yourself, and
+        # ignore repeats of the last queued turn (key auto-repeat).
+        last = self.pending[-1] if self.pending else self.direction
+        if ((dx, dy) != last and (dx, dy) != (-last[0], -last[1])
+                and len(self.pending) < 2):
+            self.pending.append((dx, dy))
 
     def toggle_pause(self):
         if self.alive:
@@ -124,7 +129,8 @@ class SnakeGame:
     def step(self):
         if not self.alive or self.paused:
             return
-        self.direction = self.pending
+        if self.pending:
+            self.direction = self.pending.pop(0)
         hx, hy = self.snake[0]
         dx, dy = self.direction
         head = (hx + dx, hy + dy)
