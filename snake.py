@@ -90,6 +90,7 @@ class SnakeGame:
         root.bind("P", lambda e: self.toggle_pause())
         root.bind("r", lambda e: self.restart())
         root.bind("R", lambda e: self.restart())
+        root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
         self.tick()
 
     def reset(self):
@@ -121,6 +122,14 @@ class SnakeGame:
     def toggle_pause(self):
         if self.alive:
             self.paused = not self.paused
+
+    def pause_on_focus_loss(self):
+        # Keys go to the focused window, so pause rather than let the
+        # snake run into a wall while the player cannot steer it.
+        # Press P to resume once the window has focus again.
+        if self.alive and not self.paused:
+            self.paused = True
+            self.draw()
 
     def restart(self):
         if not self.alive:
