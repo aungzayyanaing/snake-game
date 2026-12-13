@@ -138,6 +138,9 @@ class SnakeGame:
         self.snake.insert(0, head)
         if head == self.apple:
             self.score += 1
+            if self.score > self.highscore:
+                self.highscore = self.score
+                save_highscore(self.highscore)
             self.delay = max(MIN_DELAY, self.delay - 3)
             self.apple = self.spawn_apple()
             if self.apple is None:
