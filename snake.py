@@ -136,6 +136,7 @@ class SnakeGame:
     def toggle_pause(self):
         if self.alive:
             self.paused = not self.paused
+            self.draw()
 
     def pause_on_focus_loss(self):
         # Keys go to the focused window, so pause rather than let the
@@ -151,6 +152,7 @@ class SnakeGame:
     def restart(self):
         if not self.alive:
             self.reset()
+            self.draw()
 
     def step(self):
         if not self.alive or self.paused:
@@ -220,8 +222,9 @@ class SnakeGame:
                           fill=TEXT, font=("Helvetica", 14))
 
     def tick(self):
-        self.step()
-        self.draw()
+        if not self.paused:
+            self.step()
+            self.draw()
         if self.alive or self.paused:
             self.root.after(self.delay, self.tick)
         else:
@@ -230,7 +233,6 @@ class SnakeGame:
 
     def _wait_restart(self):
         if not self.alive:
-            self.draw()
             self.root.after(500, self._wait_restart)
         else:
             self.tick()
