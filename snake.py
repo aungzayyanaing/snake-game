@@ -153,6 +153,8 @@ class SnakeGame:
 
     def restart(self):
         if not self.alive:
+            # Refresh best saved by another copy so Best is not stale.
+            self.highscore = max(self.highscore, load_highscore())
             self.reset()
             self.draw()
             self.root.after(self.delay, self.tick)
