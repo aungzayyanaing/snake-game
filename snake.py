@@ -94,6 +94,7 @@ class SnakeGame:
             root.bind(f"<KeyRelease-{key}>", self._release_action)
             root.bind(f"<KeyRelease-{key.upper()}>", self._release_action)
         root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
+        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.draw()
         self.root.after(self.delay, self.tick)
 
@@ -150,6 +151,18 @@ class SnakeGame:
         if self.alive and not self.paused:
             self.paused = True
             self.draw()
+
+    def on_close(self):
+        # Retry saving a best score whose earlier save failed (or
+        # whose file was removed mid-session) before closing, so it
+        # is not lost when the player quits before game over.
+        # save_highscore() keeps the higher stored score, so this
+        # cannot overwrite a better score from another copy.
+        try:
+            if self.highscore > load_highscore():
+                save_highscore(self.highscore)
+        finally:
+            self.root.destroy()
 
     def restart(self):
         if not self.alive:
