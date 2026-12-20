@@ -13,6 +13,8 @@ a little faster with every apple, and your best score is saved
 in highscore.txt next to this file.
 """
 
+from __future__ import annotations
+
 import datetime
 import os
 import random
