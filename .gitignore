@@ -1,6 +1,6 @@
 # Runtime-generated high score file (created by snake.py when a new best score is set)
 highscore.txt
-highscore.txt.*.tmp
+.highscore.txt.*.tmp
 
 # Python bytecode
 __pycache__/
