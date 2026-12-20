@@ -200,9 +200,9 @@ class SnakeGame:
         x, y = head
         if not (0 <= x < COLS and 0 <= y < ROWS) or head in self.snake[:-1]:
             self.alive = False
-            self.highscore = max(self.highscore, load_highscore())
-            if self.score >= self.highscore and self.score > 0:  # retry if saving this best failed earlier
-                self.highscore = self.score
+            stored = load_highscore()
+            self.highscore = max(self.highscore, self.score, stored)
+            if self.highscore > stored:  # retry if saving this best failed earlier
                 self.highscore = save_highscore(self.highscore)
             return
         self.snake.insert(0, head)
@@ -215,8 +215,9 @@ class SnakeGame:
             self.apple = self.spawn_apple()
             if self.apple is None:
                 self.alive = False
-                if self.score >= self.highscore and self.score > 0:
-                    self.highscore = self.score
+                stored = load_highscore()
+                self.highscore = max(self.highscore, self.score, stored)
+                if self.highscore > stored:  # retry if saving this best failed earlier
                     self.highscore = save_highscore(self.highscore)
         else:
             self.snake.pop()
