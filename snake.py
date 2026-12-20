@@ -14,6 +14,7 @@ in highscore.txt next to this file.
 """
 
 import datetime
+import os
 import random
 import tkinter as tk
 from pathlib import Path
@@ -54,10 +55,19 @@ def save_highscore(score: int) -> int:
     # Another running copy may have saved a higher best since this one
     # loaded it; re-read the file so a lower score never overwrites it.
     score = max(score, load_highscore())
+     # Write a temp file and replace atomically: truncating
+    # in place could lose the best to a crash or a
+    # concurrent read of the empty file.
+    path = Path(__file__).with_name("highscore.txt")
+    tmp_path = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     try:
-        Path(__file__).with_name("highscore.txt").write_text(str(score))
+        tmp_path.write_text(str(score))
+        os.replace(tmp_path, path)
     except OSError:
-        pass
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
     return score
 
 
