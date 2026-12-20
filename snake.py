@@ -76,6 +76,7 @@ class SnakeGame:
         self.highscore = load_highscore()
         self.reset()
         self._action_keys_down = set()  # P/R keys currently held down
+        self._tick_id = None
         root.bind("<Up>", lambda e: self.turn(0, -1))
         root.bind("<Down>", lambda e: self.turn(0, 1))
         root.bind("<Left>", lambda e: self.turn(-1, 0))
@@ -96,7 +97,7 @@ class SnakeGame:
         root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.draw()
-        self.root.after(self.delay, self.tick)
+        self._tick_id = self.root.after(self.delay, self.tick)
 
     def reset(self):
         cx, cy = COLS // 2, ROWS // 2
@@ -139,6 +140,11 @@ class SnakeGame:
     def toggle_pause(self):
         if self.alive:
             self.paused = not self.paused
+            if self.paused:
+                self._cancel_tick()
+            else:
+                # Schedule a fresh full step interval (see _cancel_tick).
+                self._tick_id = self.root.after(self.delay, self.tick)
             self.draw()
 
     def pause_on_focus_loss(self):
@@ -150,6 +156,7 @@ class SnakeGame:
         self._action_keys_down.clear()
         if self.alive and not self.paused:
             self.paused = True
+            self._cancel_tick()
             self.draw()
 
     def on_close(self):
@@ -170,7 +177,7 @@ class SnakeGame:
             self.highscore = max(self.highscore, load_highscore())
             self.reset()
             self.draw()
-            self.root.after(self.delay, self.tick)
+            self._tick_id = self.root.after(self.delay, self.tick)
 
     def step(self):
         if not self.alive or self.paused:
@@ -241,12 +248,22 @@ class SnakeGame:
                           text=f"Score: {self.score}  -  press R to restart",
                           fill=TEXT, font=("Helvetica", 14))
 
+    def _cancel_tick(self):
+        # Cancel the pending step instead of letting the timer keep
+        # cycling while paused. Otherwise resuming could move the
+        # snake almost immediately, before the player -- who cannot
+        # queue a turn while paused -- has a chance to steer.
+        if self._tick_id is not None:
+            self.root.after_cancel(self._tick_id)
+            self._tick_id = None
+
     def tick(self):
+        self._tick_id = None
         if not self.paused:
             self.step()
             self.draw()
-        if self.alive or self.paused:
-            self.root.after(self.delay, self.tick)
+        if self.alive and not self.paused:
+            self._tick_id = self.root.after(self.delay, self.tick)
 
 
 
