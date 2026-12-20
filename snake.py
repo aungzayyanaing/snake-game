@@ -171,7 +171,7 @@ class SnakeGame:
         if not (0 <= x < COLS and 0 <= y < ROWS) or head in self.snake[:-1]:
             self.alive = False
             self.highscore = max(self.highscore, load_highscore())
-            if self.score > self.highscore:
+            if self.score >= self.highscore and self.score > 0:  # retry if saving this best failed earlier
                 self.highscore = self.score
                 self.highscore = save_highscore(self.highscore)
             return
@@ -185,7 +185,7 @@ class SnakeGame:
             self.apple = self.spawn_apple()
             if self.apple is None:
                 self.alive = False
-                if self.score > self.highscore:
+                if self.score >= self.highscore and self.score > 0:
                     self.highscore = self.score
                     self.highscore = save_highscore(self.highscore)
         else:
