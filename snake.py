@@ -43,9 +43,6 @@ def theme_colors(weekday: int) -> tuple[str, str]:
     return "#3b82f6", "#2563eb"
 
 
-SNAKE_HEAD, SNAKE_BODY = theme_colors(datetime.date.today().weekday())
-
-
 def load_highscore() -> int:
     try:
         return max(0, int(Path(__file__).with_name("highscore.txt").read_text().strip()))
@@ -208,8 +205,9 @@ class SnakeGame:
             c.create_rectangle(ax * CELL + 13, ay * CELL + 1,
                                ax * CELL + 17, ay * CELL + 7,
                                fill="#22c55e", outline="")
+        snake_head, snake_body = theme_colors(datetime.date.today().weekday())
         for i, (x, y) in enumerate(self.snake):
-            color = SNAKE_HEAD if i == 0 else SNAKE_BODY
+            color = snake_head if i == 0 else snake_body
             pad = 2 if i == 0 else 4
             c.create_rectangle(x * CELL + pad, y * CELL + pad,
                                (x + 1) * CELL - pad, (y + 1) * CELL - pad,
