@@ -170,6 +170,7 @@ class SnakeGame:
         x, y = head
         if not (0 <= x < COLS and 0 <= y < ROWS) or head in self.snake[:-1]:
             self.alive = False
+            self.highscore = max(self.highscore, load_highscore())
             if self.score > self.highscore:
                 self.highscore = self.score
                 self.highscore = save_highscore(self.highscore)
