@@ -143,18 +143,18 @@ class SnakeGame:
         # Ignore auto-repeat: a held direction key must not queue a
         # second turn after another key has turned the snake.
         key = event.keysym.lower()
-        if key not in self._action_keys_down:
+        if key not in self._action_keys_down and not event.state & 0x4C:  # Ctrl/Alt/Cmd/Super+key is not a game key
             self._action_keys_down.add(key)
-            if not event.state & 0x4C: self.turn(dx, dy)  # Ctrl/Alt/Cmd/Super+key is not a game key
+            self.turn(dx, dy)
 
     def _press_action(self, event, action):
         # Holding P/R fires auto-repeat KeyPress events; act only on
         # the first press until release, so holding P cannot flip
         # pause on and off (direction keys already ignore repeats).
         key = event.keysym.lower()
-        if key not in self._action_keys_down:
+        if key not in self._action_keys_down and not event.state & 0x4C:  # Ctrl/Alt/Cmd/Super+key is not a game key
             self._action_keys_down.add(key)
-            if not event.state & 0x4C: action()  # Ctrl/Alt/Cmd/Super+key is not a game key
+            action()
 
     def _release_action(self, event):
         self._action_keys_down.discard(event.keysym.lower())
