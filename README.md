@@ -42,5 +42,3 @@ On some Linux distributions `tkinter` is not installed with Python by default. I
 - `DAILY_LOG.md` — dated daily check-in notes for the project
 
 
-
-
