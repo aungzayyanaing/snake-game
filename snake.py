@@ -4,7 +4,7 @@ Snake Apple Game - Python + tkinter (no extra packages needed).
 How to play:
     python3 snake.py
     Arrow keys or WASD to move, P to pause, R to restart after game over.
-    Eat the red apple to grow and score. Don't hit the walls or yourself!
+    Eat the green apple to grow and score. Don't hit the walls or yourself!
 The snake's colour follows the day you play: red on Saturday and
 Sunday, blue on Monday to Friday.
 
@@ -31,7 +31,7 @@ MIN_DELAY = 70
 
 BG = "#0f1a12"
 GRID = "#16241b"
-APPLE = "#ef4444"
+APPLE = "#22c55e"
 TEXT = "#e7f5e9"
 
 
