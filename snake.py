@@ -3,7 +3,7 @@ Snake Apple Game - Python + tkinter (no extra packages needed).
 
 How to play:
     python3 snake.py
-    Arrow keys or WASD to move, P to pause, R to restart after game over.
+    Arrow keys or WASD to move, P or Esc to pause, R to restart after game over.
     Eat the green apple to grow and score. Don't hit the walls or yourself!
 The snake's colour follows the day you play: red on Saturday and
 Sunday, blue on Monday to Friday.
@@ -108,7 +108,7 @@ class SnakeGame:
             root.bind(f"<KeyRelease-{key.upper()}>", self._release_action)
         for key in ("Up", "Down", "Left", "Right", "w", "a", "s", "d", "W", "A", "S", "D"):
             root.bind(f"<KeyRelease-{key}>", self._release_action)
-        root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
+        root.bind("<Escape>", lambda e: self._press_action(e, self.toggle_pause)); root.bind("<KeyRelease-Escape>", self._release_action); root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.draw()
         self._tick_id = self.root.after(self.delay, self.tick)
