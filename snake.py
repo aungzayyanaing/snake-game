@@ -145,7 +145,7 @@ class SnakeGame:
         key = event.keysym.lower()
         if key not in self._action_keys_down:
             self._action_keys_down.add(key)
-            self.turn(dx, dy)
+            if not event.state & 0xC: self.turn(dx, dy)  # Ctrl/Alt/Cmd+key is not a game key
 
     def _press_action(self, event, action):
         # Holding P/R fires auto-repeat KeyPress events; act only on
@@ -154,7 +154,7 @@ class SnakeGame:
         key = event.keysym.lower()
         if key not in self._action_keys_down:
             self._action_keys_down.add(key)
-            action()
+            if not event.state & 0xC: action()  # Ctrl/Alt/Cmd+key is not a game key
 
     def _release_action(self, event):
         self._action_keys_down.discard(event.keysym.lower())
