@@ -108,7 +108,7 @@ class SnakeGame:
             root.bind(f"<KeyRelease-{key.upper()}>", self._release_action)
         for key in ("Up", "Down", "Left", "Right", "w", "a", "s", "d", "W", "A", "S", "D"):
             root.bind(f"<KeyRelease-{key}>", self._release_action)
-        root.bind("<Escape>", lambda e: self._press_action(e, self.toggle_pause)); root.bind("<KeyRelease-Escape>", self._release_action); root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
+        root.bind("<Escape>", lambda e: self._press_action(e, self.pause_game)); root.bind("<KeyRelease-Escape>", self._release_action); root.bind("<FocusOut>", lambda e: self.pause_on_focus_loss())
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.draw()
         self._tick_id = self.root.after(self.delay, self.tick)
@@ -158,6 +158,12 @@ class SnakeGame:
 
     def _release_action(self, event):
         self._action_keys_down.discard(event.keysym.lower())
+
+    def pause_game(self):
+        # Escape pauses only; P resumes (as documented), so pressing
+        # Escape while already paused must not resume the game.
+        if not self.paused:
+            self.toggle_pause()
 
     def toggle_pause(self):
         if self.alive:
