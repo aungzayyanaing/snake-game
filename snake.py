@@ -255,7 +255,7 @@ class SnakeGame:
                           fill=TEXT, font=("Helvetica", 20, "bold"))
         if not self.alive:
             c.create_text(WIDTH // 2, HEIGHT // 2 - 20,
-                          text="GAME OVER", fill=TEXT,
+                          text="YOU WIN!" if self.apple is None else "GAME OVER", fill=TEXT,
                           font=("Helvetica", 28, "bold"))
             c.create_text(WIDTH // 2, HEIGHT // 2 + 20,
                           text=f"Score: {self.score}  -  press R to restart",
