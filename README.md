@@ -31,7 +31,7 @@ On some Linux distributions `tkinter` is not installed with Python by default. I
 ## Troubleshooting
 
 - If the game will not start and Python reports that `tkinter` is missing, install it as described under Requirements above; the game itself needs no other package.
-- To reset your best score, delete `highscore.txt` next to `snake.py`. The game treats a missing file as a best score of 0, and creates a new file the next time you set a best score.
+- To reset your best score, close the game first, then delete `highscore.txt` next to `snake.py` (deleting it while the game is open does not work: the game writes its best score back when it closes). The game treats a missing file as a best score of 0, and creates a new file the next time you set a best score.
 
 ## Files
 
